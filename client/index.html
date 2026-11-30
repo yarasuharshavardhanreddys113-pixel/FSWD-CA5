@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+  <head><meta charset="UTF-8" /><title>HabitLog</title></head>
+  <body>
+    <h1>HabitLog</h1>
+    <input id="title" placeholder="Add a habit" />
+    <button onclick="add()">Add</button>
+    <ul id="list"></ul>
+    <script>
+      const API = "http://localhost:5000";
+      async function load() {
+        const res = await fetch(API + "/api/habits");
+        const habits = await res.json();
+        document.getElementById("list").innerHTML = habits.map((n) => "<li>" + n.title + "</li>").join("");
+      }
+      async function add() {
+        const input = document.getElementById("title");
+        await fetch(API + "/api/habits", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ title: input.value }),
+        });
+        input.value = "";
+        load();
+      }
+      load();
+    </script>
+  </body>
+</html>
